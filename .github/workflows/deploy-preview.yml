@@ -29,6 +29,18 @@ jobs:
           ref: 3bff0c2cd4c9c8de38c17bce4f9659ad441d6ff2
           path: site
 
+      - name: Check out approved photo overlay
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: photo-overlay
+          persist-credentials: false
+
+      - name: Replace Christmas hero photo only
+        run: |
+          cp -- "photo-overlay/Rahmen KO kurz.webp" "site/Rahmen KO kurz.webp"
+          cmp -- "photo-overlay/Rahmen KO kurz.webp" "site/Rahmen KO kurz.webp"
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
         with:
